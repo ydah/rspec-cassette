@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | rspec-cassette</title>
+  <meta name="description" content="Replay test suite&#x27;s HTTP interactions as WebMock stubs in RSpec.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">rspec-cassette</a>
+    <a href="https://github.com/ydah/rspec-cassette">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a href="#network-connection-controls">Network Connection Controls</a>
+<a href="#migration-guide">Migration Guide</a>
+<a href="#configuration-options">Configuration Options</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/rspec-cassette#readme">rspec-cassette README on main</a>. Check the <a href="https://rubygems.org/gems/rspec-cassette">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<p>Require the RSpec integration in your <code>spec_helper.rb</code> or <code>rails_helper.rb</code>:</p>
+<pre><code class="language-ruby">require &quot;rspec/cassette/rspec_helper&quot;
+
+RSpec::Cassette.configure do |config|
+  config.cassettes_dir = &quot;spec/fixtures/cassettes&quot;
+  config.default_match_on = %i[method uri]
+  config.allow_http_connections_when_no_cassette = false
+  config.ignore_localhost = true
+  config.ignore_hosts = [&quot;selenium-hub&quot;, &quot;chromedriver&quot;]
+  config.ignore_request { |request| URI(request.uri).port == 9200 }
+end
+</code></pre>
+<p>Helper method style:</p>
+<pre><code class="language-ruby">describe &quot;API client&quot; do
+  it &quot;fetches users&quot; do
+    use_cassette(&quot;users/index&quot;)
+    # ...
+  end
+end
+</code></pre>
+<p>Metadata style:</p>
+<pre><code class="language-ruby">it &quot;fetches users&quot;, use_cassette: &quot;users/index&quot; do
+  # ...
+end
+</code></pre>
+<p>VCR metadata compatibility style:</p>
+<pre><code class="language-ruby">it &quot;fetches users&quot;, vcr: true do
+  # cassette name is auto-generated from example descriptions
+end
+
+it &quot;matches request body&quot;, vcr: { cassette_name: &quot;users/index&quot;, match_requests_on: %i[method uri body] } do
+  # ...
+end
+</code></pre>
+<p>To pass match options per example:</p>
+<pre><code class="language-ruby">it &quot;matches body&quot;, use_cassette: &quot;users/index&quot;, cassette_options: { match_on: %i[method uri body] } do
+  # ...
+end
+</code></pre>
+<h2 id="network-connection-controls">Network Connection Controls</h2>
+<p>By default, <code>rspec-cassette</code> now blocks outgoing HTTP connections when no cassette is active:</p>
+<pre><code class="language-ruby">RSpec::Cassette.configure do |config|
+  config.allow_http_connections_when_no_cassette = false
+end
+</code></pre>
+<p>Allow passthrough for localhost or specific hosts:</p>
+<pre><code class="language-ruby">RSpec::Cassette.configure do |config|
+  config.ignore_localhost = true
+  config.ignore_hosts = [&quot;selenium-hub&quot;, &quot;chromedriver&quot;]
+end
+</code></pre>
+<p>Use <code>ignore_request</code> for custom conditions:</p>
+<pre><code class="language-ruby">RSpec::Cassette.configure do |config|
+  config.ignore_request do |request|
+    URI(request.uri).port == 9200
+  end
+end
+</code></pre>
+<h2 id="migration-guide">Migration Guide</h2>
+<p>Before:</p>
+<pre><code class="language-ruby">it &quot;fetches users&quot; do
+  VCR.use_cassette(&quot;users/index&quot;) do
+    # ...
+  end
+end
+</code></pre>
+<p>After:</p>
+<pre><code class="language-ruby">it &quot;fetches users&quot;, use_cassette: &quot;users/index&quot; do
+  # ...
+end
+</code></pre>
+<h2 id="configuration-options">Configuration Options</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cassettes_dir</code></td>
+<td><code>spec/fixtures/cassettes</code></td>
+<td>Base directory for cassette files</td>
+</tr>
+<tr>
+<td><code>default_match_on</code></td>
+<td><code>[:method, :uri]</code></td>
+<td>WebMock matchers to apply</td>
+</tr>
+<tr>
+<td><code>allow_http_connections_when_no_cassette</code></td>
+<td><code>false</code></td>
+<td>Allow real HTTP when no cassette is active</td>
+</tr>
+<tr>
+<td><code>ignore_localhost</code></td>
+<td><code>false</code></td>
+<td>Allow localhost requests while other outgoing requests are blocked</td>
+</tr>
+<tr>
+<td><code>ignore_hosts</code></td>
+<td><code>[]</code></td>
+<td>Allow specific hosts while other outgoing requests are blocked</td>
+</tr>
+<tr>
+<td><code>ignore_request</code></td>
+<td>none</td>
+<td>Register predicate blocks to allow specific requests</td>
+</tr>
+</tbody>
+</table>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rspec-cassette">RubyGems</a>
+  <a href="https://github.com/ydah/rspec-cassette#readme">README</a>
+  <a href="https://github.com/ydah/rspec-cassette/issues">Issues</a>
+</footer>
+</body>
+</html>
