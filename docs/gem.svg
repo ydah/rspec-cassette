@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>rspec-cassette</title>
-  <path fill="#2149a6" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#3b8cd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#18247b" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#296fd1" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M21 27h38v26H21z M36 39a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M52 39a4 4 0 1 1-8 0 4 4 0 1 1 8 0M32 43h16" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>rspec-cassette — An HTTP tape cassette</title>
+  <rect fill="#3D335F" x="4" y="17" width="92" height="68" rx="8"/>
+  <rect fill="#F37775" x="10" y="24" width="80" height="39" rx="4"/>
+  <rect fill="#FFD9A1" x="17" y="34" width="66" height="22" rx="11"/>
+  <ellipse fill="#2E456A" cx="29" cy="45" rx="8" ry="8"/>
+  <ellipse fill="#2E456A" cx="72" cy="45" rx="8" ry="8"/>
+  <ellipse fill="#FFFFFF" cx="29" cy="45" rx="3" ry="3"/>
+  <ellipse fill="#FFFFFF" cx="72" cy="45" rx="3" ry="3"/>
+  <path fill="#AC92CC" d="M19 85 26 69H74L81 85Z"/>
+  <ellipse fill="#2E456A" cx="33" cy="78" rx="3" ry="3"/>
+  <ellipse fill="#2E456A" cx="67" cy="78" rx="3" ry="3"/>
 </svg>
